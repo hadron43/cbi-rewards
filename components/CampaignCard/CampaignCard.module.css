@@ -1,0 +1,155 @@
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 28px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(230, 184, 0, 0) 0%,
+    rgba(230, 184, 0, 0) 50%,
+    rgba(230, 184, 0, 0) 100%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: background 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(230, 184, 0, 0.6) 0%,
+    rgba(167, 139, 250, 0.4) 50%,
+    rgba(230, 184, 0, 0.6) 100%
+  );
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(230, 184, 0, 0.08);
+}
+
+.statusBadge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+.campaignName {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.dateRange {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.productsPreview {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.productThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.productThumb:hover {
+  transform: scale(1.1);
+}
+
+.moreProducts {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(230, 184, 0, 0.1);
+  border: 1px solid rgba(230, 184, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e6b800;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prizeCount {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.prizeCountNumber {
+  color: #e6b800;
+  font-weight: 700;
+}
+
+.enterButton {
+  background: linear-gradient(135deg, #e6b800, #b38f00);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
+  color: #0a0a1a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.enterButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(230, 184, 0, 0.3);
+}
+
+.endedOverlay {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.endedCard {
+  opacity: 0.55;
+}
+
+.endedCard:hover {
+  transform: none;
+  box-shadow: none;
+}

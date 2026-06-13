@@ -1,0 +1,92 @@
+.wheelContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+}
+
+.wheelWrapper {
+  position: relative;
+  width: 340px;
+  height: 340px;
+}
+
+@media (max-width: 480px) {
+  .wheelWrapper {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+.wheelCanvas,
+.wheelChart {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 30px rgba(230, 184, 0, 0.15));
+  transition: filter 0.3s ease;
+}
+
+.wheelCanvas.spinning,
+.wheelChart.spinning {
+  filter: drop-shadow(0 0 50px rgba(230, 184, 0, 0.35));
+}
+
+.pointer {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 30px solid #e6b800;
+  filter: drop-shadow(0 2px 6px rgba(230, 184, 0, 0.5));
+}
+
+.centerCircle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e6b800, #b38f00);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 5;
+  box-shadow: 0 4px 20px rgba(230, 184, 0, 0.3);
+}
+
+.legendContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 360px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}

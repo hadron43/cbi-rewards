@@ -1,18 +1,23 @@
 import '@mantine/core/styles.css';
+import '@mantine/carousel/styles.css';
+import '@mantine/charts/styles.css';
+import './globals.css';
+
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
 import React from 'react';
 import { theme } from '../theme';
 
 export const metadata = {
-  title: 'Mantine Next.js template',
-  description: 'I am using Mantine with Next.js!',
+  title: 'CBI Rewards — Spin & Win',
+  description:
+    'Participate in exciting reward campaigns. Spin the wheel and win amazing prizes!',
 };
 
 export default function RootLayout({ children }: { children: any }) {
   return (
-    <html lang="en" {...mantineHtmlProps}>
+    <html lang="en" data-scroll-behavior="smooth" {...mantineHtmlProps}>
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScript forceColorScheme="dark" />
         <link rel="shortcut icon" href="/favicon.svg" />
         <meta
           name="viewport"
@@ -20,7 +25,10 @@ export default function RootLayout({ children }: { children: any }) {
         />
       </head>
       <body>
-        <MantineProvider theme={theme}>{children}</MantineProvider>
+        <div className="bg-particles" />
+        <MantineProvider theme={theme} forceColorScheme="dark">
+          {children}
+        </MantineProvider>
       </body>
     </html>
   );
