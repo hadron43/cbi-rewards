@@ -26,7 +26,9 @@
     rgba(230, 184, 0, 0) 50%,
     rgba(230, 184, 0, 0) 100%
   );
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   mask-composite: exclude;
   transition: background 0.4s ease;
   pointer-events: none;
@@ -44,7 +46,9 @@
 .card:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(230, 184, 0, 0.08);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(230, 184, 0, 0.08);
 }
 
 .statusBadge {

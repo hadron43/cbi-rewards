@@ -5,7 +5,6 @@ import { Loader } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { CampaignCard } from "../components/CampaignCard/CampaignCard";
 import { getCampaigns } from "../lib/api";
-
 import type { Campaign } from "../lib/types";
 import { getCampaignStatus } from "../lib/types";
 import classes from "./page.module.css";

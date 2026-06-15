@@ -133,11 +133,7 @@ export function ParticipateForm({ onSubmit, disabled }: ParticipateFormProps) {
           disabled={disabled}
         />
 
-        <button
-          type="submit"
-          className={classes.submitButton}
-          disabled={loading || disabled}
-        >
+        <button type="submit" className={classes.submitButton} disabled={loading || disabled}>
           {loading ? 'Spinning…' : '🎯 Spin the Wheel'}
         </button>
       </form>

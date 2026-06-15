@@ -66,12 +66,8 @@ export function WinnersList({ gifts, total, loading, onLoadMore, hasMore }: Winn
             )}
 
             <div className={classes.giftInfo}>
-              <div className={classes.winnerName}>
-                {maskName(gift.participantName)}
-              </div>
-              <div className={classes.productName}>
-                Won {gift.productSnapshot?.name}
-              </div>
+              <div className={classes.winnerName}>{maskName(gift.participantName)}</div>
+              <div className={classes.productName}>Won {gift.productSnapshot?.name}</div>
             </div>
 
             <div className={classes.timeAgo}>{timeAgo(gift.createdAt)}</div>

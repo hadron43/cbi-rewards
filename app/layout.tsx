@@ -1,16 +1,19 @@
-import '@mantine/core/styles.css';
-import '@mantine/carousel/styles.css';
-import '@mantine/charts/styles.css';
-import './globals.css';
-
-import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
-import React from 'react';
-import { theme } from '../theme';
+import "@mantine/core/styles.css";
+import "@mantine/carousel/styles.css";
+import "@mantine/charts/styles.css";
+import "./globals.css";
+import {
+  ColorSchemeScript,
+  mantineHtmlProps,
+  MantineProvider,
+} from "@mantine/core";
+import React from "react";
+import { theme } from "../theme";
 
 export const metadata = {
-  title: 'CBI Rewards — Spin & Win',
+  title: "CBI Rewards — Spin & Win",
   description:
-    'Participate in exciting reward campaigns. Spin the wheel and win amazing prizes!',
+    "Participate in exciting reward campaigns. Spin the wheel and win amazing prizes!",
 };
 
 export default function RootLayout({ children }: { children: any }) {

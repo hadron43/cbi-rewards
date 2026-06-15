@@ -11,8 +11,12 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .modal {
@@ -28,8 +32,14 @@
 }
 
 @keyframes scaleIn {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .winModal {
@@ -49,9 +59,15 @@
 }
 
 @keyframes bounceIn {
-  0% { transform: scale(0); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .title {
@@ -133,27 +149,16 @@
   color: #fff;
 }
 
-.claimButton {
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #e6b800, #b38f00);
-  border: none;
-  border-radius: 14px;
-  color: #0a0a1a;
+.claimText {
   font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-  text-decoration: none;
-  display: block;
-}
-
-.claimButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(230, 184, 0, 0.3);
+  font-weight: 600;
+  color: #e6b800;
+  background: rgba(230, 184, 0, 0.05);
+  border: 1px solid rgba(230, 184, 0, 0.2);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  line-height: 1.4;
 }
 
 /* Confetti */

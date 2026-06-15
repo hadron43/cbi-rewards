@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import type { Gift } from '../../lib/types';
-import classes from './ResultModal.module.css';
+import { useEffect, useState } from "react";
+import type { Gift } from "../../lib/types";
+import classes from "./ResultModal.module.css";
 
 interface ResultModalProps {
   gift: Gift;
@@ -10,8 +10,14 @@ interface ResultModalProps {
 }
 
 const CONFETTI_COLORS = [
-  '#E6B800', '#A78BFA', '#38BDF8', '#F472B6',
-  '#34D399', '#FB923C', '#FBBF24', '#818CF8',
+  "#E6B800",
+  "#A78BFA",
+  "#38BDF8",
+  "#F472B6",
+  "#34D399",
+  "#FB923C",
+  "#FBBF24",
+  "#818CF8",
 ];
 
 function Confetti() {
@@ -22,7 +28,7 @@ function Confetti() {
     duration: 2 + Math.random() * 2,
     color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
     size: 6 + Math.random() * 8,
-    shape: Math.random() > 0.5 ? '50%' : '2px',
+    shape: Math.random() > 0.5 ? "50%" : "2px",
   }));
 
   return (
@@ -58,10 +64,10 @@ export function ResultModal({ gift, onClose }: ResultModalProps) {
   // Close on escape
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose();
+      if (e.key === "Escape") handleClose();
     };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
   }, []);
 
   if (!visible) return null;
@@ -74,10 +80,12 @@ export function ResultModal({ gift, onClose }: ResultModalProps) {
           className={`${classes.modal} ${won ? classes.winModal : classes.loseModal}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <span className={classes.emoji}>{won ? '🎉' : '😔'}</span>
+          <span className={classes.emoji}>{won ? "🎉" : "😔"}</span>
 
-          <h2 className={`${classes.title} ${won ? classes.winTitle : classes.loseTitle}`}>
-            {won ? 'Congratulations!' : 'Better Luck Next Time!'}
+          <h2
+            className={`${classes.title} ${won ? classes.winTitle : classes.loseTitle}`}
+          >
+            {won ? "Congratulations!" : "Better Luck Next Time!"}
           </h2>
 
           <p className={classes.description}>
@@ -94,27 +102,25 @@ export function ResultModal({ gift, onClose }: ResultModalProps) {
                 className={classes.productImage}
               />
               <div className={classes.productInfo}>
-                <div className={classes.productName}>{gift.productSnapshot.name}</div>
+                <div className={classes.productName}>
+                  {gift.productSnapshot.name}
+                </div>
                 <div className={classes.productPrice}>
-                  Worth ₹{gift.productSnapshot.sellingPrice.toLocaleString('en-IN')}
+                  Worth ₹
+                  {gift.productSnapshot.sellingPrice.toLocaleString("en-IN")}
                 </div>
               </div>
             </div>
           )}
 
-          {won && gift.productSnapshot?.link && (
-            <a
-              href={gift.productSnapshot.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={classes.claimButton}
-            >
-              🎁 Claim Your Prize
-            </a>
+          {won && (
+            <div className={classes.claimText}>
+              show this page at counter to claim your reward
+            </div>
           )}
 
           <button className={classes.closeButton} onClick={handleClose}>
-            {won ? 'Close' : 'Try Again'}
+            {won ? "Close" : "Try Again"}
           </button>
         </div>
       </div>

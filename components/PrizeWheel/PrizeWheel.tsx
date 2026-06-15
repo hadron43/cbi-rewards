@@ -1,24 +1,33 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { PieChart } from '@mantine/charts';
-import { useMediaQuery } from '@mantine/hooks';
-import { Modal, HoverCard, Group, Stack, Text, Title, Badge, Button } from '@mantine/core';
-import type { Product } from '../../lib/types';
-import classes from './PrizeWheel.module.css';
+import { PieChart } from "@mantine/charts";
+import {
+  Modal,
+  HoverCard,
+  Group,
+  Stack,
+  Text,
+  Title,
+  Badge,
+  Button,
+} from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
+import { useEffect, useRef, useState } from "react";
+import type { Product } from "../../lib/types";
+import classes from "./PrizeWheel.module.css";
 
 // Vibrant, distinct colors for wheel segments
 const SEGMENT_COLORS = [
-  '#E6B800', // Gold
-  '#A78BFA', // Purple
-  '#38BDF8', // Sky blue
-  '#F472B6', // Pink
-  '#34D399', // Emerald
-  '#FB923C', // Orange
-  '#F87171', // Red
-  '#2DD4BF', // Teal
-  '#FBBF24', // Amber
-  '#818CF8', // Indigo
+  "#E6B800", // Gold
+  "#A78BFA", // Purple
+  "#38BDF8", // Sky blue
+  "#F472B6", // Pink
+  "#34D399", // Emerald
+  "#FB923C", // Orange
+  "#F87171", // Red
+  "#2DD4BF", // Teal
+  "#FBBF24", // Amber
+  "#818CF8", // Indigo
 ];
 
 interface PrizeWheelProps {
@@ -28,16 +37,22 @@ interface PrizeWheelProps {
   onSpinComplete?: () => void;
 }
 
-export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheelProps) {
+export function PrizeWheel({
+  products,
+  targetIndex,
+  onSpinComplete,
+}: PrizeWheelProps) {
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const animationRef = useRef<number | null>(null);
   const hasSpun = useRef(false);
-  const isMobile = useMediaQuery('(max-width: 480px)');
+  const isMobile = useMediaQuery("(max-width: 480px)");
   const size = isMobile ? 280 : 340;
 
   // Selected item for the modal
-  const [selectedProduct, setSelectedProduct] = useState<Product | { isNoPrize: boolean; name: string } | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<
+    Product | { isNoPrize: boolean; name: string } | null
+  >(null);
 
   // Include a "No Prize" segment — its probability is 1 - sum(product probabilities)
   const totalProductProb = products.reduce((s, p) => s + p.probability, 0);
@@ -60,9 +75,9 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
     ...(noPrizeProbability > 0.001
       ? [
           {
-            label: 'Better Luck Next Time',
+            label: "Better Luck Next Time",
             probability: noPrizeProbability,
-            color: '#374151',
+            color: "#374151",
             isNoPrize: true,
           },
         ]
@@ -97,7 +112,7 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
     // The pointer is at top (0°). The wheel rotates clockwise.
     // To land segment at top, we need: rotation = -(targetAngle) + 360*N
     const fullRotations = 5 + Math.random() * 3; // 5-8 full rotations
-    const finalRotation = -(targetAngle) + fullRotations * 360;
+    const finalRotation = -targetAngle + fullRotations * 360;
 
     const duration = 4000 + Math.random() * 1000; // 4-5 seconds
     const startTime = performance.now();
@@ -110,7 +125,8 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
       const progress = Math.min(elapsed / duration, 1);
       const eased = easeOutCubic(progress);
 
-      const currentRot = startRotation + (finalRotation - startRotation) * eased;
+      const currentRot =
+        startRotation + (finalRotation - startRotation) * eased;
       setRotation(currentRot);
 
       if (progress < 1) {
@@ -129,7 +145,8 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
   }, [targetIndex]);
 
   const renderCustomLabel = (props: any) => {
-    const { cx, cy, midAngle, innerRadius, outerRadius, payload, index } = props;
+    const { cx, cy, midAngle, innerRadius, outerRadius, payload, index } =
+      props;
     const RADIAN = Math.PI / 180;
 
     // Position the image inside the segment
@@ -139,9 +156,11 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
 
     const isNoPrize = payload?.isNoPrize;
     const thumbUrl = payload?.thumbUrl;
-    const imgSize = isMobile ? 24 : 32;
+    const imgSize = isMobile ? 48 : 72;
 
-    const product = !isNoPrize ? products.find((p) => p.name === payload?.name) : null;
+    const product = !isNoPrize
+      ? products.find((p) => p.name === payload?.name)
+      : null;
 
     const dropdownContent = product ? (
       <Group gap="sm" align="flex-start">
@@ -152,25 +171,26 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
             width: 60,
             height: 60,
             borderRadius: 8,
-            objectFit: 'cover',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            objectFit: "cover",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
           }}
         />
         <div style={{ flex: 1 }}>
-          <Text size="sm" fw={700} style={{ color: '#fff' }}>
+          <Text size="sm" fw={700} style={{ color: "#fff" }}>
             {product.name}
           </Text>
           <Text size="xs" color="yellow" fw={600} mt={2}>
             Value: ₹{product.sellingPrice.toLocaleString()}
           </Text>
           <Text size="xs" color="dimmed" mt={4}>
-            {(product.probability * 100).toFixed(1)}% chance • {product.availableCount} left
+            {(product.probability * 100).toFixed(1)}% chance •{" "}
+            {product.availableCount} left
           </Text>
         </div>
       </Group>
     ) : (
       <Stack gap={4}>
-        <Text size="sm" fw={700} style={{ color: '#fff' }}>
+        <Text size="sm" fw={700} style={{ color: "#fff" }}>
           Better Luck Next Time 😢
         </Text>
         <Text size="xs" color="dimmed">
@@ -184,13 +204,22 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
       if (product) {
         setSelectedProduct(product);
       } else {
-        setSelectedProduct({ isNoPrize: true, name: payload?.name || 'Better Luck Next Time' });
+        setSelectedProduct({
+          isNoPrize: true,
+          name: payload?.name || "Better Luck Next Time",
+        });
       }
     };
 
     return (
-      <g key={index} style={{ cursor: 'pointer' }} onClick={handleLabelClick}>
-        <HoverCard width={280} shadow="md" openDelay={200} closeDelay={100} withinPortal>
+      <g key={index} style={{ cursor: "pointer" }} onClick={handleLabelClick}>
+        <HoverCard
+          width={280}
+          shadow="md"
+          openDelay={200}
+          closeDelay={100}
+          withinPortal
+        >
           <HoverCard.Target>
             <g>
               <circle
@@ -208,7 +237,7 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
                   width={imgSize}
                   height={imgSize}
                   href={thumbUrl}
-                  style={{ clipPath: 'circle(50%)' }}
+                  style={{ clipPath: "circle(50%)" }}
                 />
               ) : (
                 <text
@@ -216,7 +245,7 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
                   y={y}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize={isMobile ? '12px' : '16px'}
+                  fontSize={isMobile ? "18px" : "24px"}
                   fill="#fff"
                 >
                   😢
@@ -226,10 +255,10 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
           </HoverCard.Target>
           <HoverCard.Dropdown
             style={{
-              background: 'rgba(26, 26, 46, 0.95)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              backdropFilter: 'blur(10px)',
-              color: '#fff',
+              background: "rgba(26, 26, 46, 0.95)",
+              border: "1px solid rgba(255, 255, 255, 0.1)",
+              backdropFilter: "blur(10px)",
+              color: "#fff",
             }}
           >
             {dropdownContent}
@@ -244,12 +273,12 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
       <div className={classes.wheelWrapper}>
         <div className={classes.pointer} />
         <div
-          className={`${classes.wheelChart} ${isSpinning ? classes.spinning : ''}`}
+          className={`${classes.wheelChart} ${isSpinning ? classes.spinning : ""}`}
           style={{
             width: size,
             height: size,
             transform: `rotate(${rotation}deg)`,
-            transformOrigin: 'center center',
+            transformOrigin: "center center",
           }}
         >
           <PieChart
@@ -265,9 +294,11 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
               isAnimationActive: false,
             }}
             cellProps={(item: any) => ({
-              style: { cursor: 'pointer' },
+              style: { cursor: "pointer" },
               onClick: () => {
-                const product = !item.isNoPrize ? products.find((p) => p.name === item.name) : null;
+                const product = !item.isNoPrize
+                  ? products.find((p) => p.name === item.name)
+                  : null;
                 if (product) {
                   setSelectedProduct(product);
                 } else {
@@ -282,10 +313,18 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
 
       <div className={classes.legendContainer}>
         {segments.map((seg, i) => {
-          const product = !seg.isNoPrize ? products.find((p) => p.name === seg.label) : null;
+          const product = !seg.isNoPrize
+            ? products.find((p) => p.name === seg.label)
+            : null;
 
           return (
-            <HoverCard width={280} shadow="md" key={i} openDelay={200} closeDelay={100}>
+            <HoverCard
+              width={280}
+              shadow="md"
+              key={i}
+              openDelay={200}
+              closeDelay={100}
+            >
               <HoverCard.Target>
                 <div
                   className={classes.legendItem}
@@ -296,18 +335,21 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
                       setSelectedProduct({ isNoPrize: true, name: seg.label });
                     }
                   }}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: "pointer" }}
                 >
-                  <div className={classes.legendDot} style={{ background: seg.color }} />
+                  <div
+                    className={classes.legendDot}
+                    style={{ background: seg.color }}
+                  />
                   <span>{seg.label}</span>
                 </div>
               </HoverCard.Target>
               <HoverCard.Dropdown
                 style={{
-                  background: 'rgba(26, 26, 46, 0.95)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  backdropFilter: 'blur(10px)',
-                  color: '#fff',
+                  background: "rgba(26, 26, 46, 0.95)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  backdropFilter: "blur(10px)",
+                  color: "#fff",
                 }}
               >
                 {product ? (
@@ -319,29 +361,31 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
                         width: 60,
                         height: 60,
                         borderRadius: 8,
-                        objectFit: 'cover',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        objectFit: "cover",
+                        border: "1px solid rgba(255, 255, 255, 0.1)",
                       }}
                     />
                     <div style={{ flex: 1 }}>
-                      <Text size="sm" fw={700} style={{ color: '#fff' }}>
+                      <Text size="sm" fw={700} style={{ color: "#fff" }}>
                         {product.name}
                       </Text>
                       <Text size="xs" color="yellow" fw={600} mt={2}>
                         Value: ₹{product.sellingPrice.toLocaleString()}
                       </Text>
                       <Text size="xs" color="dimmed" mt={4}>
-                        {(product.probability * 100).toFixed(1)}% chance • {product.availableCount} left
+                        {(product.probability * 100).toFixed(1)}% chance •{" "}
+                        {product.availableCount} left
                       </Text>
                     </div>
                   </Group>
                 ) : (
                   <Stack gap={4}>
-                    <Text size="sm" fw={700} style={{ color: '#fff' }}>
+                    <Text size="sm" fw={700} style={{ color: "#fff" }}>
                       Better Luck Next Time 😢
                     </Text>
                     <Text size="xs" color="dimmed">
-                      A non-prize segment of the wheel. Landing here means no prize is won.
+                      A non-prize segment of the wheel. Landing here means no
+                      prize is won.
                     </Text>
                   </Stack>
                 )}
@@ -354,7 +398,11 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
       <Modal
         opened={!!selectedProduct}
         onClose={() => setSelectedProduct(null)}
-        title={selectedProduct && 'isNoPrize' in selectedProduct ? 'Better Luck Next Time' : '🎁 Reward Details'}
+        title={
+          selectedProduct && "isNoPrize" in selectedProduct
+            ? "Better Luck Next Time"
+            : "🎁 Reward Details"
+        }
         centered
         overlayProps={{
           backgroundOpacity: 0.55,
@@ -362,29 +410,33 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
         }}
         styles={{
           content: {
-            background: 'rgba(26, 26, 46, 0.95)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(20px)',
-            color: '#fff',
+            background: "rgba(26, 26, 46, 0.95)",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+            backdropFilter: "blur(20px)",
+            color: "#fff",
           },
           header: {
-            background: 'transparent',
-            color: '#fff',
+            background: "transparent",
+            color: "#fff",
           },
         }}
       >
         {selectedProduct &&
-          ('isNoPrize' in selectedProduct ? (
+          ("isNoPrize" in selectedProduct ? (
             <Stack gap="md" align="center">
-              <div style={{ fontSize: '4rem' }}>😢</div>
-              <Title order={3} ta="center" style={{ color: '#fff' }}>
+              <div style={{ fontSize: "4rem" }}>😢</div>
+              <Title order={3} ta="center" style={{ color: "#fff" }}>
                 No Prize Won
               </Title>
               <Text size="sm" ta="center" color="dimmed">
-                Landing on this segment means you did not win a reward this time. You can try again in other active
-                campaigns!
+                Landing on this segment means you did not win a reward this
+                time. You can try again in other active campaigns!
               </Text>
-              <Button onClick={() => setSelectedProduct(null)} fullWidth mt="md">
+              <Button
+                onClick={() => setSelectedProduct(null)}
+                fullWidth
+                mt="md"
+              >
                 Close
               </Button>
             </Stack>
@@ -392,32 +444,32 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
             <Stack gap="md" align="center">
               <div
                 style={{
-                  position: 'relative',
+                  position: "relative",
                   width: 140,
                   height: 140,
                   borderRadius: 16,
-                  overflow: 'hidden',
-                  border: '2px solid #e6b800',
+                  overflow: "hidden",
+                  border: "2px solid #e6b800",
                 }}
               >
                 <img
                   src={selectedProduct.thumbUrl}
                   alt={selectedProduct.name}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
-              <Title order={3} ta="center" style={{ color: '#fff' }}>
+              <Title order={3} ta="center" style={{ color: "#fff" }}>
                 {selectedProduct.name}
               </Title>
               <Badge size="lg" color="yellow" variant="filled">
                 Value: ₹{selectedProduct.sellingPrice.toLocaleString()}
               </Badge>
-              <Group grow style={{ width: '100%' }} mt="sm">
+              <Group grow style={{ width: "100%" }} mt="sm">
                 <Stack gap={2} align="center">
                   <Text size="xs" color="dimmed">
                     Win Chance
                   </Text>
-                  <Text size="md" fw={700} style={{ color: '#e6b800' }}>
+                  <Text size="md" fw={700} style={{ color: "#e6b800" }}>
                     {(selectedProduct.probability * 100).toFixed(1)}%
                   </Text>
                 </Stack>
@@ -426,7 +478,8 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
                     Left / Total
                   </Text>
                   <Text size="md" fw={700}>
-                    {selectedProduct.availableCount} / {selectedProduct.totalCount}
+                    {selectedProduct.availableCount} /{" "}
+                    {selectedProduct.totalCount}
                   </Text>
                 </Stack>
               </Group>
@@ -438,7 +491,7 @@ export function PrizeWheel({ products, targetIndex, onSpinComplete }: PrizeWheel
                   rel="noopener noreferrer"
                   fullWidth
                   variant="gradient"
-                  gradient={{ from: '#e6b800', to: '#ffcc00' }}
+                  gradient={{ from: "#e6b800", to: "#ffcc00" }}
                   mt="md"
                 >
                   View Product Details

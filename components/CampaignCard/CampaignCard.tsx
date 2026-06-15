@@ -1,40 +1,44 @@
-'use client';
+"use client";
 
-import { Badge } from '@mantine/core';
-import { IconCalendar } from '@tabler/icons-react';
-import Link from 'next/link';
-import type { Campaign, CampaignStatus } from '../../lib/types';
-import { getCampaignStatus } from '../../lib/types';
-import classes from './CampaignCard.module.css';
+import { Badge } from "@mantine/core";
+import { IconCalendar } from "@tabler/icons-react";
+import Link from "next/link";
+import type { Campaign, CampaignStatus } from "../../lib/types";
+import { getCampaignStatus } from "../../lib/types";
+import classes from "./CampaignCard.module.css";
 
 interface CampaignCardProps {
   campaign: Campaign;
 }
 
 function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
+  return new Date(dateStr).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   });
 }
 
-const STATUS_CONFIG: Record<CampaignStatus, { label: string; color: string }> = {
-  active: { label: '🟢 LIVE', color: 'green' },
-  upcoming: { label: '🔵 UPCOMING', color: 'blue' },
-  ended: { label: 'ENDED', color: 'gray' },
-};
+const STATUS_CONFIG: Record<CampaignStatus, { label: string; color: string }> =
+  {
+    active: { label: "🟢 LIVE", color: "green" },
+    upcoming: { label: "🔵 UPCOMING", color: "blue" },
+    ended: { label: "ENDED", color: "gray" },
+  };
 
 export function CampaignCard({ campaign }: CampaignCardProps) {
   const status = getCampaignStatus(campaign);
   const config = STATUS_CONFIG[status];
-  const isEnded = status === 'ended';
+  const isEnded = status === "ended";
   const maxThumbs = 4;
   const extraProducts = campaign.products.length - maxThumbs;
-  const totalPrizes = campaign.products.reduce((sum, p) => sum + p.totalCount, 0);
+  const totalPrizes = campaign.products.reduce(
+    (sum, p) => sum + p.totalCount,
+    0,
+  );
 
   const cardContent = (
-    <div className={`${classes.card} ${isEnded ? classes.endedCard : ''}`}>
+    <div className={`${classes.card} ${isEnded ? classes.endedCard : ""}`}>
       <div>
         <div className={classes.statusBadge}>
           <Badge
@@ -44,8 +48,8 @@ export function CampaignCard({ campaign }: CampaignCardProps) {
             radius="md"
             styles={{
               root: {
-                textTransform: 'uppercase',
-                letterSpacing: '0.5px',
+                textTransform: "uppercase",
+                letterSpacing: "0.5px",
                 fontWeight: 700,
               },
             }}
@@ -80,9 +84,7 @@ export function CampaignCard({ campaign }: CampaignCardProps) {
         <div className={classes.prizeCount}>
           <span className={classes.prizeCountNumber}>{totalPrizes}</span> prizes
         </div>
-        {!isEnded && (
-          <div className={classes.enterButton}>Enter Now →</div>
-        )}
+        {!isEnded && <div className={classes.enterButton}>Enter Now →</div>}
       </div>
     </div>
   );
@@ -92,7 +94,7 @@ export function CampaignCard({ campaign }: CampaignCardProps) {
   }
 
   return (
-    <Link href={`/campaign/${campaign._id}`} style={{ textDecoration: 'none' }}>
+    <Link href={`/campaign/${campaign._id}`} style={{ textDecoration: "none" }}>
       {cardContent}
     </Link>
   );

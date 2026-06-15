@@ -1,27 +1,31 @@
-'use client';
+"use client";
 
-import { Badge, Loader } from '@mantine/core';
-import { IconArrowLeft, IconCalendar, IconGift } from '@tabler/icons-react';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
-import { ParticipateForm } from '../../../components/ParticipateForm/ParticipateForm';
-import { PrizeWheel } from '../../../components/PrizeWheel/PrizeWheel';
-import { ResultModal } from '../../../components/ResultModal/ResultModal';
-import { WinnersList } from '../../../components/WinnersList/WinnersList';
-import { getCampaignById, getCampaignGifts, participate } from '../../../lib/api';
-
-import type { Campaign, Gift } from '../../../lib/types';
-import { getCampaignStatus } from '../../../lib/types';
-import classes from './page.module.css';
-
-
+import { Badge, Loader } from "@mantine/core";
+import { IconArrowLeft, IconCalendar, IconGift } from "@tabler/icons-react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { ParticipateForm } from "../../../components/ParticipateForm/ParticipateForm";
+import { PrizeWheel } from "../../../components/PrizeWheel/PrizeWheel";
+import { ResultModal } from "../../../components/ResultModal/ResultModal";
+import { WinnersList } from "../../../components/WinnersList/WinnersList";
+import {
+  getCampaignById,
+  getCampaignGifts,
+  participate,
+} from "../../../lib/api";
+import {
+  getCampaignStatus,
+  type Campaign,
+  type Gift,
+} from "../../../lib/types";
+import classes from "./page.module.css";
 
 function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
+  return new Date(dateStr).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
   });
 }
 
@@ -35,7 +39,7 @@ export default function CampaignPage() {
   const [giftsPage, setGiftsPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [giftsLoading, setGiftsLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   // Wheel state
   const [wheelTarget, setWheelTarget] = useState<number | null>(null);
@@ -55,11 +59,13 @@ export default function CampaignPage() {
           setGifts(giftsData.items);
           setGiftsTotal(giftsData.total);
         } catch (err) {
-          console.error('Failed to load gifts', err);
+          // eslint-disable-next-line no-console
+          console.error("Failed to load gifts", err);
         }
       } catch (err) {
-        console.error('Failed to load campaign', err);
-        setError('Campaign not found');
+        // eslint-disable-next-line no-console
+        console.error("Failed to load campaign", err);
+        setError("Campaign not found");
       } finally {
         setLoading(false);
       }
@@ -69,10 +75,11 @@ export default function CampaignPage() {
 
   // Load more gifts
   const loadMoreGifts = useCallback(async () => {
-    if (giftsLoading) return;
+    if (giftsLoading) {
+      return;
+    }
     setGiftsLoading(true);
     try {
-
       const nextPage = giftsPage + 1;
       const data = await getCampaignGifts(id, nextPage, 20);
       setGifts((prev) => [...prev, ...data.items]);
@@ -96,6 +103,7 @@ export default function CampaignPage() {
     setResultGift(gift);
     setWheelTarget(gift.won ? (gift.productIndex ?? -1) : -1);
     setHasParticipated(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSpinComplete = () => {
@@ -136,8 +144,11 @@ export default function CampaignPage() {
   }
 
   const status = getCampaignStatus(campaign);
-  const isEnded = status === 'ended';
-  const totalPrizes = campaign.products.reduce((sum, p) => sum + p.totalCount, 0);
+  const isEnded = status === "ended";
+  const totalPrizes = campaign.products.reduce(
+    (sum, p) => sum + p.totalCount,
+    0,
+  );
 
   return (
     <div className={classes.container}>
@@ -161,10 +172,10 @@ export default function CampaignPage() {
           <Badge
             size="sm"
             variant="light"
-            color={isEnded ? 'gray' : 'green'}
+            color={isEnded ? "gray" : "green"}
             radius="md"
           >
-            {isEnded ? 'ENDED' : '🟢 LIVE'}
+            {isEnded ? "ENDED" : "🟢 LIVE"}
           </Badge>
         </div>
       </div>

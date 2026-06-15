@@ -10,8 +10,13 @@ async function fetchApi<T>(path: string, options?: RequestInit): Promise<T> {
 
   const json = await res.json();
 
-  if (!res.ok || json.status === "failure" || json.status === "invalid") {
-    throw new Error(json.msg || "Something went wrong");
+  if (
+    !res.ok ||
+    json.ok === false ||
+    json.status === "failure" ||
+    json.status === "invalid"
+  ) {
+    throw new Error(json.err || json.msg || "Something went wrong");
   }
 
   return json.data;
