@@ -106,12 +106,14 @@ export function PrizeWheel({
     // Calculate the angle to land at the center of the target segment
     // Since all slices are equal size, each covers (360 / segments.length) degrees
     const sliceAngle = 360 / segments.length;
-    const targetAngle = actualIndex * sliceAngle + sliceAngle / 2;
+    // Add a small random jitter (±30% of slice) so it doesn't always land dead-center
+    const jitter = (Math.random() - 0.5) * sliceAngle * 0.6;
+    const targetAngle = actualIndex * sliceAngle + sliceAngle / 2 + jitter;
 
     // Spin multiple full rotations + land on target
     // The pointer is at top (0°). The wheel rotates clockwise.
     // To land segment at top, we need: rotation = -(targetAngle) + 360*N
-    const fullRotations = 5 + Math.random() * 3; // 5-8 full rotations
+    const fullRotations = 5 + Math.floor(Math.random() * 4); // 5-8 full rotations (must be integer!)
     const finalRotation = -targetAngle + fullRotations * 360;
 
     const duration = 4000 + Math.random() * 1000; // 4-5 seconds
